@@ -255,3 +255,25 @@ p { margin: 0; }
 .hero-texte, .hero-preuves { z-index: 1; }
 @media (max-width: 640px) { .hero-legende { top: 14px; right: 14px; font-size: .74rem; padding: 6px 10px; } }
 @media (prefers-reduced-motion: reduce) { .diapo { transition: none; transform: none; } }
+
+/* Pages SEO : fil d'Ariane, en-tete de page, FAQ */
+.ariane { padding: 18px var(--bord) 0; display: flex; gap: 8px; font-size: .82rem; color: var(--acier-clair); }
+.ariane a { color: var(--acier-clair); text-decoration: none; opacity: .8; }
+.ariane a::after { content: "›"; margin-left: 8px; color: var(--laiton); }
+.ariane span { color: var(--laiton-clair); }
+.page-entete { padding: clamp(40px, 7vw, 90px) var(--bord) clamp(48px, 7vw, 90px); max-width: 900px; }
+.page-entete .etiquette { color: var(--laiton); }
+.page-entete h1 { font-size: clamp(2.3rem, 1.5rem + 3.4vw, 4rem); color: #fbf7f1; }
+.page-entete > p:not(.etiquette) { margin: 20px 0 30px; color: #ddd6cc; font-size: 1.08rem; max-width: 36em; }
+.faq { padding: clamp(56px, 8vw, 100px) var(--bord); max-width: 980px; margin: 0 auto; }
+.faq-titre { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); color: #fbf7f1; margin-bottom: 24px; }
+.faq-liste { display: grid; gap: 12px; }
+.faq details { background: var(--noyer-2); border: 1px solid rgba(199,155,85,.22); border-radius: var(--rayon); padding: 4px 20px; transition: border-color .3s; }
+.faq details[open] { border-color: rgba(199,155,85,.6); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 30px 16px 0; position: relative; font-weight: 600; color: #fbf7f1; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font: 600 1.5rem/1 var(--affiche); color: var(--laiton); transition: transform .3s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { color: #cfc8be; padding-bottom: 18px; }
+.menu a[aria-current="page"] { color: var(--laiton-clair); }
+.menu a[aria-current="page"]::after { opacity: 1; }

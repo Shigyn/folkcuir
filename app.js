@@ -52,7 +52,7 @@
 
   // Demande de devis : compose le message et l'ouvre dans WhatsApp.
   var form = $('[data-formulaire]'), note = $('[data-note]');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var prenom = form.prenom.value.trim(), idee = form.idee.value.trim(), type = form.type.value;
     $$('.champ', form).forEach(function (c) { c.classList.remove('erreur'); });
