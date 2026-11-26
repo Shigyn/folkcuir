@@ -13,6 +13,26 @@
   burger.addEventListener('click', function () { hauteur(); var o = menu.classList.toggle('ouvert'); burger.setAttribute('aria-expanded', o); });
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('ouvert'); burger.setAttribute('aria-expanded', 'false'); }); });
 
+  // Diaporama du hero : une photo toutes les 5,5 s, points cliquables, pause si l'onglet est cache.
+  var diapos = $$('[data-diapos] .diapo'), points = $('[data-points]'), legende = $('[data-legende-texte]');
+  if (diapos.length > 1) {
+    var n = 0, minuteur;
+    points.innerHTML = diapos.map(function (d, i) { return '<button type="button" aria-label="Photo ' + (i + 1) + ' : ' + d.getAttribute('data-legende') + '"' + (i === 0 ? ' aria-current="true"' : '') + '></button>'; }).join('');
+    var boutons = $$('button', points);
+    var aller = function (i) {
+      diapos[n].classList.remove('active'); boutons[n].removeAttribute('aria-current');
+      n = (i + diapos.length) % diapos.length;
+      var d = diapos[n]; d.loading = 'eager';
+      d.classList.add('active'); boutons[n].setAttribute('aria-current', 'true');
+      legende.textContent = d.getAttribute('data-legende');
+      diapos[(n + 1) % diapos.length].loading = 'eager';
+    };
+    var lancer = function () { clearInterval(minuteur); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) minuteur = setInterval(function () { if (!document.hidden) aller(n + 1); }, 5500); };
+    boutons.forEach(function (b, i) { b.addEventListener('click', function () { aller(i); lancer(); }); });
+    diapos[1].loading = 'eager';
+    lancer();
+  }
+
   // Revelations au defilement.
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
